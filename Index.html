@@ -1,0 +1,252 @@
+<!DOCTYPE html><html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Selamat Ulang Tahun! 🎀</title>
+  <style>
+    :root{
+      --pink:#ff9ecf; --pink-soft:#ffd6ec; --purple:#b086f9; --purple-deep:#8b5cf6; --bg:#fff7fb;
+      --text:#4b244a; --white:#ffffff;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family: "Poppins", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text); background: radial-gradient(1200px 800px at 10% 10%, var(--pink-soft), transparent),
+                 radial-gradient(1000px 600px at 90% 0%, #efe2ff, transparent),
+                 linear-gradient(180deg, #fff, var(--bg));
+      overflow-x:hidden;
+    }/* Floating balloons */
+.balloons{position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:1}
+.balloon{
+  position:absolute; bottom:-120px; width:60px; height:80px; border-radius:60% 60% 60% 60%/70% 70% 40% 40%;
+  box-shadow: inset -10px -15px 25px rgba(0,0,0,.08);
+  animation: rise linear infinite;
+}
+.balloon:after{content:""; position:absolute; bottom:-16px; left:50%; width:2px; height:40px; background:rgba(0,0,0,.15); transform:translateX(-50%)}
+@keyframes rise{0%{transform:translateY(0) scale(1)} 100%{transform:translateY(-120vh) scale(1.05)}}
+
+/* Header */
+header{position:relative; z-index:2; text-align:center; padding:48px 16px 8px}
+.title{
+  font-weight:800; letter-spacing:.5px; margin:0;
+  font-size:clamp(28px, 5vw, 60px);
+  background: linear-gradient(90deg, var(--purple-deep), var(--pink));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  animation: shimmer 5s linear infinite;
+}
+@keyframes shimmer{0%{filter:drop-shadow(0 0 0 rgba(0,0,0,0))}50%{filter:drop-shadow(0 4px 12px rgba(176,134,249,.35))}100%{filter:drop-shadow(0 0 0 rgba(0,0,0,0))}}
+.subtitle{margin:6px 0 0; font-size:clamp(14px, 2.6vw, 20px); opacity:.9}
+
+/* Heart icon */
+.heart{display:inline-block; width:18px; height:18px; position:relative; margin-left:6px; transform:translateY(2px);
+  animation: pulse 1.2s ease-in-out infinite}
+.heart:before, .heart:after{content:""; position:absolute; width:10px; height:16px; background:var(--pink); border-radius:10px 10px 0 0; left:4px; top:0}
+.heart:before{transform:rotate(-45deg); transform-origin:0 100%}
+.heart:after{left:-4px; transform:rotate(45deg); transform-origin:100% 100%}
+@keyframes pulse{0%,100%{transform:scale(1) translateY(2px)} 50%{transform:scale(1.12) translateY(2px)}}
+
+/* Main card */
+.card{
+  position:relative; z-index:2; max-width:980px; margin:20px auto; padding:24px; border-radius:24px;
+  background:rgba(255,255,255,.66); backdrop-filter:saturate(1.4) blur(6px);
+  box-shadow: 0 10px 30px rgba(176,134,249,.18);
+}
+
+/* Cake */
+.stage{display:grid; grid-template-columns: 1fr auto 1fr; align-items:end; gap:16px}
+.cake-wrap{display:grid; place-items:center}
+.cake{position:relative; width:min(280px, 70vw); height:220px; animation: bounce 2.4s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)}}
+.cake .plate{position:absolute; bottom:0; left:50%; transform:translateX(-50%); width:90%; height:18px; background:#fff; border-radius:10px; box-shadow:0 8px 20px rgba(0,0,0,.08)}
+.layer{position:absolute; left:50%; transform:translateX(-50%); width:80%; border-radius:14px}
+.layer.base{bottom:22px; height:64px; background:linear-gradient(#ffd1ea, #ffb6dc)}
+.layer.mid{bottom:86px; height:54px; background:linear-gradient(#f0e2ff, #d2b9ff)}
+.layer.top{bottom:134px; height:44px; background:linear-gradient(#ffe1f1, #ffc9e6)}
+.drip{position:absolute; width:14px; height:28px; background:#ff9ed1; border-radius:10px; bottom:134px}
+.drip.d2{left:58%; height:38px}
+.drip.d1{left:42%}
+.drip.d3{left:66%; height:24px}
+.sprinkles{position:absolute; bottom:144px; left:50%; transform:translateX(-50%); width:70%; height:12px}
+.sprinkles span{position:absolute; width:6px; height:6px; background:#fff; border-radius:2px; transform:rotate(35deg)}
+.sprinkles span:nth-child(1){left:10%}
+.sprinkles span:nth-child(2){left:25%}
+.sprinkles span:nth-child(3){left:40%}
+.sprinkles span:nth-child(4){left:60%}
+.sprinkles span:nth-child(5){left:75%}
+
+.candle{position:absolute; bottom:174px; left:50%; transform:translateX(-50%); width:14px; height:36px; background:repeating-linear-gradient(90deg, #fff 0 4px, #ffd1ea 4px 8px); border-radius:6px}
+.flame{position:absolute; bottom:208px; left:50%; transform:translateX(-50%);
+  width:18px; height:26px; background:radial-gradient(ellipse at 50% 60%, #ffd36a 0 45%, #ff8c42 60%, rgba(0,0,0,0) 70%);
+  border-radius:50% 50% 50% 50%/60% 60% 40% 40%; filter:blur(.3px);
+  animation: flicker .18s infinite alternate ease-in-out, sway 2.2s ease-in-out infinite;
+  transform-origin:50% 100%;
+}
+@keyframes flicker{from{transform:translateX(-50%) scale(1); opacity:.95} to{transform:translateX(-50%) scale(1.05); opacity:.75}}
+@keyframes sway{0%,100%{filter:drop-shadow(0 0 6px rgba(255,186,73,.6))}50%{filter:drop-shadow(0 0 12px rgba(255,186,73,.9))}}
+
+/* Action area */
+.actions{margin-top:18px; display:flex; flex-wrap:wrap; gap:12px; justify-content:center}
+.btn{border:0; background:linear-gradient(90deg, var(--purple-deep), var(--pink)); color:#fff; padding:12px 18px; border-radius:999px;
+  font-weight:700; cursor:pointer; box-shadow:0 8px 18px rgba(176,134,249,.35); transition: transform .15s ease, box-shadow .15s ease}
+.btn:hover{transform:translateY(-2px); box-shadow:0 12px 24px rgba(176,134,249,.45)}
+
+/* Animated marquee text */
+.marquee{position:relative; overflow:hidden; white-space:nowrap; margin:18px auto 0; padding:10px 0}
+.marquee span{display:inline-block; padding-left:100%; animation: scroll 14s linear infinite; font-weight:600}
+@keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-100%)} }
+
+/* Wishes list */
+.wish-area{margin-top:18px; display:grid; gap:12px}
+.wish-form{display:flex; gap:8px}
+.wish-form input{flex:1; padding:12px 14px; border-radius:14px; border:2px solid #f3e7ff; outline:none; background:#fff}
+.wish-form button{padding:12px 16px} 
+.wishes{display:grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap:12px}
+.wish{background:#fff; border:1px solid #f3e7ff; border-radius:16px; padding:12px; box-shadow:0 6px 14px rgba(176,134,249,.12)}
+.wish .who{font-weight:700; font-size:.92rem; margin-bottom:6px}
+
+/* Confetti */
+.confetti{position:fixed; inset:0; pointer-events:none; z-index:3}
+.confetti span{position:absolute; width:10px; height:14px; background:var(--pink); opacity:.9; animation: fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg); opacity:1}}
+
+footer{position:relative; z-index:2; text-align:center; padding:22px; font-size:12px; opacity:.7}
+.tag{display:inline-flex; align-items:center; gap:6px; padding:6px 10px; border-radius:999px; background:#fff; border:1px solid #f3e7ff}
+
+  </style>
+</head>
+<body>
+  <div class="balloons" id="balloons"></div>
+  <div class="confetti" id="confetti"></div>  <header>
+    <h1 class="title">Selamat Ulang Tahun<span class="heart"></span></h1>
+    <p class="subtitle">Semoga harimu penuh kebahagiaan, tawa, dan kejutan manis ✨</p>
+  </header>  <main class="card">
+    <section class="stage">
+      <div></div>
+      <div class="cake-wrap">
+        <div class="cake" aria-label="Kue ulang tahun">
+          <div class="plate"></div>
+          <div class="layer base"></div>
+          <div class="layer mid"></div>
+          <div class="layer top"></div>
+          <div class="drip d1"></div>
+          <div class="drip d2"></div>
+          <div class="drip d3"></div>
+          <div class="sprinkles">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="candle" aria-hidden="true"></div>
+          <div class="flame" role="img" aria-label="Api lilin"></div>
+        </div>
+      </div>
+      <div></div>
+    </section><div class="actions">
+  <button class="btn" id="btnConfetti">Lepaskan Konfeti 🎉</button>
+  <button class="btn" id="btnBalloon">Tambah Balon 🎈</button>
+  <button class="btn" id="btnWish">Kirim Ucapan 💌</button>
+</div>
+
+<div class="marquee">
+  <span>Happy Birthday • Selamat Ulang Tahun • Semoga panjang umur • Sehat selalu • Banyak rezeki •</span>
+</div>
+
+<section class="wish-area" aria-labelledby="ucapan-title">
+  <h2 id="ucapan-title" style="margin:8px 0 0; font-size:1.1rem;">Ucapan Teman & Keluarga</h2>
+  <form class="wish-form" id="wishForm">
+    <input id="wishName" type="text" placeholder="Namamu" required />
+    <input id="wishText" type="text" placeholder="Tulis ucapan manis di sini…" required />
+    <button type="submit" class="btn">Kirim</button>
+  </form>
+  <div class="wishes" id="wishes"></div>
+</section>
+
+  </main>  <footer>
+    <span class="tag">💟 Tema pink & ungu • Animasi balon naik • Kue memantul • Api lilin berkedip</span>
+  </footer>  <script>
+    // Utility: random helpers
+    const rand = (min, max) => Math.random() * (max - min) + min;
+    const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+
+    // Balloons generator
+    const balloonColors = ["#ff9ecf","#ffc0e1","#e9d5ff","#c4b5fd","#fbcfe8","#f0abfc"];
+    const balloonsEl = document.getElementById('balloons');
+    function spawnBalloon(){
+      const b = document.createElement('div');
+      b.className = 'balloon';
+      const size = rand(44, 78);
+      b.style.width = size + 'px';
+      b.style.height = size * 1.3 + 'px';
+      b.style.left = rand(-10, 100) + 'vw';
+      b.style.background = pick(balloonColors);
+      const dur = rand(9, 16);
+      b.style.animationDuration = dur + 's';
+      b.style.opacity = rand(.7, 1);
+      balloonsEl.appendChild(b);
+      b.addEventListener('animationend', ()=>{
+        b.remove();
+      });
+    }
+    // initial balloons
+    for(let i=0;i<12;i++) setTimeout(spawnBalloon, i*400);
+    // occasional balloons
+    setInterval(()=>{ if(document.hidden) return; spawnBalloon(); }, 1600);
+
+    // Confetti burst
+    const confettiEl = document.getElementById('confetti');
+    function confettiBurst(count=120){
+      for(let i=0;i<count;i++){
+        const c = document.createElement('span');
+        const hue = pick([300, 320, 280, 260]);
+        c.style.background = `hsl(${hue}deg ${rand(70,95)}% ${rand(55,70)}%)`;
+        c.style.left = rand(0, 100) + 'vw';
+        c.style.top = '-10vh';
+        c.style.transform = `translateY(0) rotate(${rand(0,360)}deg)`;
+        const dur = rand(3.5, 6.5);
+        c.style.animationDuration = dur + 's';
+        c.style.borderRadius = rand(0,1) > .5 ? '2px' : '50%';
+        confettiEl.appendChild(c);
+        setTimeout(()=>c.remove(), dur*1000+100);
+      }
+    }
+
+    // Wishes list
+    const wishesEl = document.getElementById('wishes');
+    const wishForm = document.getElementById('wishForm');
+    const wishName = document.getElementById('wishName');
+    const wishText = document.getElementById('wishText');
+
+    function addWish(name, text){
+      const card = document.createElement('div');
+      card.className = 'wish';
+      const who = document.createElement('div'); who.className = 'who'; who.textContent = name || 'Anonim';
+      const msg = document.createElement('div'); msg.textContent = text;
+      card.appendChild(who); card.appendChild(msg);
+      wishesEl.prepend(card);
+    }
+
+    wishForm.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      addWish(wishName.value.trim(), wishText.value.trim());
+      confettiBurst(60);
+      wishText.value = '';
+      wishText.focus();
+    });
+
+    // Buttons
+    document.getElementById('btnConfetti').addEventListener('click', ()=> confettiBurst());
+    document.getElementById('btnBalloon').addEventListener('click', ()=> spawnBalloon());
+    document.getElementById('btnWish').addEventListener('click', ()=>{
+      wishText.focus();
+      confettiBurst(40);
+    });
+
+    // Accessibility: reduce motion preference
+    const mediaReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    function handleReduce(){
+      document.body.classList.toggle('reduce-motion', mediaReduce.matches);
+      document.querySelectorAll('.cake').forEach(el=> el.style.animationDuration = mediaReduce.matches ? '0s' : '2.4s');
+    }
+    mediaReduce.addEventListener('change', handleReduce);
+    handleReduce();
+  </script></body>
+</html>
